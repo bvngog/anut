@@ -1,0 +1,352 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ขอจีบพี่ได้มั้ย</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered card on a black night sky; screen 1 asks, screen 2 thanks. */
+:root {
+  --bg: #08080b;
+  --card: #15141b;
+  --line: #2b2935;
+  --fg: #f3eff6;
+  --muted: #9a96a8;
+  --accent: #d63a6a;
+  --accent-glow: rgba(214, 58, 106, .45);
+  --eye: #f2b630;
+  --pill: #24222d;
+  --panel: #231b24;
+  --font: "Noto Sans Thai Looped", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff66 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 12%, #ffffff55 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 70% 78%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 84%, #ffffff55 50%, transparent 51%),
+    radial-gradient(60% 50% at 50% 0%, #1a1424 0%, transparent 70%),
+    var(--bg);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px 22px 28px;
+  text-align: center;
+  box-shadow: 0 30px 80px #000c, 0 0 0 1px #ffffff06 inset;
+}
+.screen { animation: rise .5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.badge {
+  display: inline-block;
+  background: var(--pill);
+  color: var(--muted);
+  font-size: .75rem;
+  padding: 5px 14px;
+  border-radius: 99px;
+  letter-spacing: .02em;
+}
+.cat-slot { display: flex; justify-content: center; position: relative; }
+.cat-slot.big svg { width: 168px; height: 168px; }
+.cat-slot.small svg { width: 96px; height: 96px; }
+.cat { overflow: visible; filter: drop-shadow(0 0 1.2px #8a85a0) drop-shadow(0 8px 14px #0008); }
+.cat .tail { animation: tail 3s ease-in-out infinite; transform-origin: 140px 175px; }
+@keyframes tail { 50% { transform: rotate(8deg); } }
+.cat .eyes-open { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+.cat .mood, .cat .blush, .cat .star { display: none; }
+.cat[data-mood="open"] .m-open { display: inline; }
+.cat[data-mood="wink"] .m-wink, .cat[data-mood="wink"] .star { display: inline; }
+.cat[data-mood="shy"] .m-shy, .cat[data-mood="shy"] .blush { display: inline; }
+.cat[data-mood="big"] .m-big, .cat[data-mood="big"] .star { display: inline; }
+.cat[data-mood="love"] .m-love, .cat[data-mood="love"] .blush { display: inline; }
+.cat[data-mood="sleep"] .m-sleep, .cat[data-mood="sleep"] .blush { display: inline; }
+
+h1 {
+  margin: 10px 0 8px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.sub {
+  margin: 0 auto;
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 84px;
+  margin-top: 18px;
+}
+button {
+  font-family: var(--font);
+  border: 0;
+  cursor: pointer;
+  border-radius: 99px;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 2px solid var(--eye); outline-offset: 3px; }
+.yes {
+  background: linear-gradient(180deg, #e0436f, #b72b57);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 28px;
+  box-shadow: 0 10px 26px var(--accent-glow);
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+  z-index: 2;
+}
+.yes:hover { filter: brightness(1.08); }
+.no {
+  background: var(--pill);
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 12px 20px;
+  transition: transform .28s cubic-bezier(.3, 1.4, .5, 1);
+  z-index: 1;
+}
+.hint {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 500;
+}
+.panel {
+  margin: 18px 0 14px;
+  padding: 16px 14px;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+.panel p { margin: 4px 0 0; }
+.note {
+  padding: 16px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 20px;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.hearts { position: absolute; inset: 0; pointer-events: none; }
+.hearts i {
+  position: absolute;
+  width: 14px; height: 14px;
+  background: var(--accent);
+  transform: rotate(-45deg);
+  opacity: 0;
+  animation: floaty 3.4s ease-in infinite;
+}
+.hearts i::before, .hearts i::after {
+  content: ""; position: absolute; width: 14px; height: 14px; background: inherit; border-radius: 50%;
+}
+.hearts i::before { top: -7px; left: 0; }
+.hearts i::after { left: 7px; top: 0; }
+@keyframes floaty {
+  0% { opacity: 0; transform: translateY(20px) rotate(-45deg) scale(.5); }
+  20% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-60px) rotate(-45deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hearts { display: none; }
+}
+</style>
+
+<template id="cat-tpl">
+<svg class="cat" viewBox="0 0 200 200" data-mood="open" aria-hidden="true">
+  <path class="tail" d="M138 178 C178 178 190 142 172 122" fill="none" stroke="#15151b" stroke-width="13" stroke-linecap="round"/>
+  <ellipse cx="100" cy="164" rx="40" ry="30" fill="#17171e"/>
+  <ellipse cx="82" cy="188" rx="13" ry="8" fill="#17171e"/>
+  <ellipse cx="118" cy="188" rx="13" ry="8" fill="#17171e"/>
+  <path d="M48 88 L50 32 Q52 26 58 30 L96 58 Z" fill="#101015"/>
+  <path d="M152 88 L150 32 Q148 26 142 30 L104 58 Z" fill="#101015"/>
+  <path d="M58 72 L58 46 L80 61 Z" fill="#5b2a3d"/>
+  <path d="M142 72 L142 46 L120 61 Z" fill="#5b2a3d"/>
+  <ellipse cx="100" cy="102" rx="56" ry="46" fill="#101015"/>
+  <ellipse cx="82" cy="72" rx="22" ry="8" fill="#ffffff" opacity=".05"/>
+  <g class="blush"><ellipse cx="64" cy="118" rx="9" ry="5" fill="#e0436f" opacity=".5"/><ellipse cx="136" cy="118" rx="9" ry="5" fill="#e0436f" opacity=".5"/></g>
+  <g class="mood m-open eyes-open">
+    <ellipse cx="78" cy="98" rx="10" ry="12" fill="#f2b630"/><ellipse cx="78" cy="98" rx="3.5" ry="9" fill="#07070a"/><circle cx="81" cy="93" r="2.6" fill="#fff"/>
+    <ellipse cx="122" cy="98" rx="10" ry="12" fill="#f2b630"/><ellipse cx="122" cy="98" rx="3.5" ry="9" fill="#07070a"/><circle cx="125" cy="93" r="2.6" fill="#fff"/>
+  </g>
+  <g class="mood m-wink">
+    <ellipse cx="78" cy="98" rx="10" ry="12" fill="#f2b630"/><ellipse cx="78" cy="98" rx="3.5" ry="9" fill="#07070a"/><circle cx="81" cy="93" r="2.6" fill="#fff"/>
+    <path d="M110 100 Q122 88 134 100" fill="none" stroke="#f2b630" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g class="mood m-shy">
+    <path d="M67 102 Q78 89 89 102" fill="none" stroke="#f2b630" stroke-width="4" stroke-linecap="round"/>
+    <path d="M111 102 Q122 89 133 102" fill="none" stroke="#f2b630" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g class="mood m-big">
+    <ellipse cx="78" cy="99" rx="13" ry="15" fill="#f2b630"/><circle cx="78" cy="100" r="8" fill="#07070a"/><circle cx="82" cy="94" r="3.6" fill="#fff"/><circle cx="74" cy="105" r="1.8" fill="#fff"/>
+    <ellipse cx="122" cy="99" rx="13" ry="15" fill="#f2b630"/><circle cx="122" cy="100" r="8" fill="#07070a"/><circle cx="126" cy="94" r="3.6" fill="#fff"/><circle cx="118" cy="105" r="1.8" fill="#fff"/>
+  </g>
+  <g class="mood m-love" fill="#ff5c7a">
+    <path d="M78 110 C62 98 65 85 73 85 C76 85 78 87 78 90 C78 87 80 85 83 85 C91 85 94 98 78 110Z"/>
+    <path d="M122 110 C106 98 109 85 117 85 C120 85 122 87 122 90 C122 87 124 85 127 85 C135 85 138 98 122 110Z"/>
+  </g>
+  <g class="mood m-sleep">
+    <path d="M67 98 Q78 108 89 98" fill="none" stroke="#f2b630" stroke-width="4" stroke-linecap="round"/>
+    <path d="M111 98 Q122 108 133 98" fill="none" stroke="#f2b630" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M95 112 L105 112 L100 118.5 Z" fill="#e58aa0"/>
+  <path d="M100 118.5 L100 122 M100 122 Q93 129 87 122 M100 122 Q107 129 113 122" fill="none" stroke="#8d89a0" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#8d89a0" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+    <path d="M54 110 L28 104"/><path d="M54 118 L28 121"/><path d="M146 110 L172 104"/><path d="M146 118 L172 121"/>
+  </g>
+  <path class="star" d="M30 48 l3 7 7 1 -5 5 1 8 -6 -4 -6 4 1 -8 -5 -5 7 -1z" fill="#f2b630"/>
+</svg>
+</template>
+
+<main class="card">
+  <section id="ask" class="screen">
+    <span class="badge">คำถามเล็ก ๆ จากรุ่นน้อง</span>
+    <div class="cat-slot big" data-mood="open"></div>
+    <h1>ขอจีบพี่ได้มั้ย? ♡</h1>
+    <p class="sub">ไม่ได้อยากรีบร้อน แค่อยากค่อย ๆ ทำความรู้จักพี่ให้มากขึ้น ถ้าพี่โอเค เราจะตั้งใจทำให้ทุกวันมีรอยยิ้มนะ</p>
+    <div class="row" id="row">
+      <button class="yes" id="yes" type="button">จีบได้</button>
+      <button class="no" id="no" type="button">ไม่ให้จีบ</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <section id="thanks" class="screen" hidden>
+    <span class="badge">ดีใจที่สุดเลย</span>
+    <div class="cat-slot big" data-mood="love"><div class="hearts" id="hearts"></div></div>
+    <h1>ขอบคุณที่ให้โอกาสนะ ♡</h1>
+    <p class="sub">ดีใจมากเลยที่พี่ใจดีกับเรา จากนี้เราจะทำให้พี่ยิ้มได้ทุกวันเลย</p>
+    <div class="panel">
+      <div class="cat-slot small" data-mood="sleep"></div>
+      <p>ขอชวนพี่ไปกินขนมสักมื้อนะ<br>เราเลี้ยงเอง</p>
+    </div>
+    <div class="note">แคปหน้านี้ส่งในแชทให้เราด้วยนะ<br>เราจะรอตอบพี่อยู่น้า ♡</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var tpl = document.getElementById('cat-tpl');
+  document.querySelectorAll('.cat-slot').forEach(function (slot) {
+    var svg = tpl.content.firstElementChild.cloneNode(true);
+    svg.setAttribute('data-mood', slot.getAttribute('data-mood') || 'open');
+    slot.insertBefore(svg, slot.firstChild);
+  });
+
+  var card = document.querySelector('.card');
+  var row = document.getElementById('row');
+  var yes = document.getElementById('yes');
+  var no = document.getElementById('no');
+  var hint = document.getElementById('hint');
+  var mainCat = document.querySelector('#ask .cat');
+  var moods = ['wink', 'shy', 'big', 'wink', 'shy', 'big'];
+  var hints = [
+    'เอ๊ะ กดพลาดหรือเปล่าน้า',
+    'ปุ่มนั้นดูเหมือนจะเสียนะ ลองปุ่มข้าง ๆ ดู',
+    'จับไม่ได้หรอก ปุ่มนี้วิ่งเร็ว',
+    'เหมียวรออยู่นะ คิดดี ๆ อีกทีน้า',
+    'ใกล้แล้ว แต่ไม่ทันหรอก',
+    'ปุ่มนี้เริ่มเหนื่อยแล้วนะ',
+    'กดปุ่มสีแดงเถอะนะ ขอร้อง'
+  ];
+  var tries = 0, ox = 0, oy = 0, busy = false;
+
+  function setPos() {
+    var s = Math.max(.55, 1 - tries * .05);
+    no.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+    yes.style.transform = 'scale(' + Math.min(1.4, 1 + tries * .05) + ')';
+  }
+
+  function dodge(e) {
+    if (e) { e.preventDefault(); }
+    tries++;
+    var s = Math.max(.55, 1 - tries * .05);
+    var cr = card.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    var w = no.offsetWidth * s, h = no.offsetHeight * s;
+    var baseX = no.offsetLeft + (no.offsetWidth - w) / 2, baseY = no.offsetTop + (no.offsetHeight - h) / 2;
+    var minX = cr.left - rr.left + 14, maxX = cr.right - rr.left - 14 - w;
+    var ys = yes.getBoundingClientRect(), pad = 14;
+    var yx = ys.left - rr.left - pad, yy = ys.top - rr.top - pad, yw = ys.width + pad * 2, yh = ys.height + pad * 2;
+    var best = null;
+    var maxY = cr.bottom - rr.top - 14 - h;
+    for (var i = 0; i < 30; i++) {
+      var tx = minX + Math.random() * Math.max(0, maxX - minX);
+      var ty = Math.min(maxY, baseY + (Math.random() * 190 - 130));
+      var hit = tx < yx + yw && tx + w > yx && ty < yy + yh && ty + h > yy;
+      var far = Math.hypot(tx - (baseX + ox), ty - (baseY + oy)) > 120;
+      if (!hit && far) { best = [tx, ty]; break; }
+    }
+    if (best) { ox = best[0] - baseX; oy = best[1] - baseY; }
+    setPos();
+    hint.textContent = hints[Math.min(tries - 1, hints.length - 1)];
+    mainCat.setAttribute('data-mood', moods[(tries - 1) % moods.length]);
+  }
+
+  var last = 0, px = null, py = null, pt = 0;
+  function nearRect(x, y, r, m) {
+    return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m;
+  }
+  document.addEventListener('pointermove', function (e) {
+    var now = Date.now(), r = no.getBoundingClientRect();
+    var vx = 0, vy = 0;
+    if (px !== null && now > pt) { vx = (e.clientX - px) / (now - pt); vy = (e.clientY - py) / (now - pt); }
+    px = e.clientX; py = e.clientY; pt = now;
+    /* where the pointer will be in about 140ms, so a fast swipe is caught before it lands */
+    var fx = e.clientX + vx * 140, fy = e.clientY + vy * 140;
+    var close = nearRect(e.clientX, e.clientY, r, 38) || nearRect(fx, fy, r, 10) ||
+      Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < 70;
+    if (close && now - last > 70) { last = now; dodge(); }
+  });
+  no.addEventListener('pointerenter', dodge);
+  no.addEventListener('pointerdown', dodge);
+  no.addEventListener('click', dodge);
+  no.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { dodge(e); } });
+  window.addEventListener('resize', function () { ox = 0; oy = 0; setPos(); });
+
+  yes.addEventListener('click', function () {
+    document.getElementById('ask').hidden = true;
+    document.getElementById('thanks').hidden = false;
+    var box = document.getElementById('hearts');
+    for (var i = 0; i < 9; i++) {
+      var h = document.createElement('i');
+      h.style.left = (14 + Math.random() * 72) + '%';
+      h.style.top = (18 + Math.random() * 60) + '%';
+      h.style.animationDelay = (Math.random() * 3) + 's';
+      h.style.transform = 'rotate(-45deg)';
+      box.appendChild(h);
+    }
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+
+</body></html>
